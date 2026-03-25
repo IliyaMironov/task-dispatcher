@@ -1,10 +1,17 @@
 #pragma once
 #include "queue/queue.hpp"
 
+#include <mutex>
+#include <queue>
+#include <semaphore>
+
 namespace dispatcher::queue {
 
 class BoundedQueue : public IQueue {
-    // здесь ваш код
+    std::queue<std::function<void()>> queue_;
+    std::mutex mutex_;
+    std::counting_semaphore<> slots_;
+
 public:
     explicit BoundedQueue(int capacity);
 
